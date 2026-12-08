@@ -15,3 +15,30 @@
 #feedback {min-height:24px;margin:5px 0;color:#994322;font-size:13px}
 @media(prefers-reduced-motion:no-preference){.login-card{animation:enter .4s ease-out}.photo img{animation:reveal .8s ease-out}.login-card form{animation:enter .45s .08s backwards}@keyframes reveal{from{transform:scale(1.05)}to{transform:scale(1)}}}
 @media(max-width:620px){.login-card{grid-template-columns:1fr}.photo{height:135px}.photo img{object-position:50% 55%}}
+
+/* Technician console */
+body {background-color:#101c21;background-image:linear-gradient(#24323855 1px,transparent 1px),linear-gradient(90deg,#24323855 1px,transparent 1px);background-size:32px 32px}
+header {background:#131f25;color:#edf5f3;border-color:#34444b}
+.mark {background:#89e1c3;color:#163c32}
+.login-card {max-width:950px;border-color:#41565c;background:#1b292f;color:#f1f6f5;border-radius:12px;box-shadow:0 24px 64px #050b0e66}
+.login-card section {border-top:3px solid #88dfc1}
+.login-card section>p {color:#b4c4c6}
+.photo {position:relative;isolation:isolate;min-height:250px;background:#132827}
+.photo img {position:absolute;inset:0;opacity:.7;filter:saturate(.5)}
+.photo::after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,#0a191ef2);z-index:0}
+.caption {position:absolute;z-index:2;bottom:28px;left:26px;right:18px;color:#fff}
+.caption span {font:600 11px/1.5 ui-monospace,monospace;color:#b2efd8;letter-spacing:.12em}
+.caption h2 {font-size:32px;line-height:1.15;margin:8px 0}
+.caption p {color:#d4e5df;font-size:14px}
+#login input {background:#111f25;border-color:#60767b;color:white}
+#toggle {color:#a1e7ce}
+#submit {background:#9ae5c9;color:#102c24}
+#feedback {color:#ffc2a8}
+:focus-visible {outline-color:#74ccaf}
+@media(prefers-reduced-motion:no-preference){
+  .scan {position:absolute;z-index:1;left:0;right:0;height:2px;background:#a0f4d9;box-shadow:0 -5px 24px #7ef1d7;animation:sweep .95s ease-out forwards;pointer-events:none}
+  @keyframes sweep {from{top:5%;opacity:0}20%{opacity:.9}to{top:92%;opacity:0}}
+  .caption {animation:enter .5s .12s backwards}
+  #submit:active {transform:translateY(1px)}
+}
+@media(max-width:620px){.photo{min-height:148px}.caption{bottom:14px;left:22px}.caption h2{font-size:25px;margin:3px 0}}
