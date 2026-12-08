@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Issue workplace equipment, track return dates, and confirm every handover.">
+  <meta name="theme-color" content="#f7f7f0">
+  <title>Asset Checkout | Workplace equipment</title>
+  <link rel="preload" as="image" href="/welcome/office.jpg">
+  <link rel="stylesheet" href="/welcome/landing.css">
+  <script type="module" src="/welcome/landing.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="package" viewBox="0 0 24 24"><path d="M21 8v9l-9 5-9-5V8l9-5 9 5ZM3 8l9 5 9-5m-9 5v9M7.5 5.5l9 5"/></symbol>
+    <symbol id="laptop" viewBox="0 0 24 24"><path d="M4 16V5h16v11M2 16h20l-1 3H3l-1-3Z"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4m-6 0H5a1 1 0 0 1-1-1v-4M4 12h16"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  </svg>
+
+  <header class="header shell">
+    <a class="wordmark" href="/" aria-current="page">
+      <span class="mark"><svg class="icon" aria-hidden="true"><use href="#package"/></svg></span>
+      Asset Checkout
+    </a>
+  </header>
+
+  <main>
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="intro">
+        <h1 id="hero-title">Every device.<br><span>Accounted for.</span></h1>
+        <p>Issue workplace equipment, see what’s due back, and record every return.</p>
+        <a class="primary" href="/workspace/">Open workspace <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <figure class="showcase" aria-label="Example of an employee collecting and returning a laptop" data-stage="pickup">
+        <div class="office-scene" aria-hidden="true"></div>
+        <div class="scene-grid" aria-hidden="true"></div>
+        <div class="sticker sticker-scan" aria-hidden="true">
+          <span class="sticker-icon"><svg class="icon"><use href="#scan"/></svg></span>
+          <span><strong>Asset label</strong><small>IT-1001</small></span>
+        </div>
+        <div class="sticker sticker-loan" aria-hidden="true">
+          <span class="sticker-icon"><svg class="icon"><use href="#clock"/></svg></span>
+          <span><strong>Return scheduled</strong><small>IT stockroom</small></span>
+        </div>
+        <div class="device">
+          <div class="device-screen">
+            <div class="earpiece" aria-hidden="true"></div>
+            <div class="phone-top"><span>My equipment</span><span class="avatar" aria-label="Aarav Mehta">AM</span></div>
+            <div class="phone-content">
+              <section class="phone-screen" id="preview-pickup" aria-labelledby="pickup-title">
+                <span class="phone-state">Ready for pickup</span>
+                <h2 id="pickup-title">Your pickup pass</h2>
+                <p>Show this code at the IT desk.</p>
+                <div class="qr-pass">
+                  <span class="scan-target">
+                    <img src="/api/assets/IT-1001/qr" width="112" height="112" alt="Demo QR label for asset IT-1001">
+                    <span class="scan-line" aria-hidden="true"></span>
+                  </span>
+                  <strong>Dell Latitude 5440</strong><span>IT-1001</span>
+                </div>
+                <div class="phone-detail"><span>Pickup location</span><strong>IT stockroom</strong></div>
+              </section>
+              <section class="phone-screen" id="preview-assigned" aria-labelledby="assigned-title" hidden>
+                <span class="phone-state">Assigned to you</span>
+                <h2 id="assigned-title">Your work laptop</h2>
+                <p>IT has recorded your checkout.</p>
+                <div class="asset-preview">
+                  <span class="phone-asset-icon"><svg class="icon" aria-hidden="true"><use href="#laptop"/></svg></span>
+                  <strong>Dell Latitude 5440</strong><span>IT-1001</span>
+                </div>
+                <div class="phone-detail"><span>Assigned to</span><strong>Aarav Mehta</strong></div>
+                <div class="phone-detail"><span>Return location</span><strong>IT stockroom</strong></div>
+              </section>
+              <section class="phone-screen" id="preview-returned" aria-labelledby="returned-title" hidden>
+                <span class="phone-state returned">Return recorded</span>
+                <h2 id="returned-title">All checked in</h2>
+                <p>IT has confirmed your return.</p>
+                <div class="asset-preview">
+                  <span class="phone-asset-icon complete"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span>
+                  <strong>Dell Latitude 5440</strong><span>IT-1001</span>
+                </div>
+                <div class="phone-detail"><span>Return location</span><strong>IT stockroom</strong></div>
+              </section>
+            </div>
+            <div class="home-indicator" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="stage-track" aria-hidden="true">
+          <span class="stage-pickup">Pickup pass</span>
+          <span class="stage-assigned">Checked out</span>
+          <span class="stage-returned">Returned</span>
+        </div>
+        <div class="sticker sticker-return" aria-hidden="true">
+          <span class="sticker-icon"><svg class="icon"><use href="#check"/></svg></span>
+          <span><strong>Return logged</strong><small>Dell Latitude 5440</small></span>
+        </div>
+      </figure>
+    </section>
+
+    <section class="handover shell" aria-labelledby="handover-title">
+      <figure class="stockroom">
+        <img src="/welcome/stockroom.jpg" alt="An IT technician scanning the asset label on a laptop in the stockroom" width="1280" height="960" loading="lazy">
+        <figcaption class="stockroom-label">
+          <span class="sticker-icon"><svg class="icon" aria-hidden="true"><use href="#scan"/></svg></span>
+          <span><strong>IT stockroom</strong><small>Device handover</small></span>
+        </figcaption>
+      </figure>
+      <div class="handover-copy">
+        <h2 id="handover-title">From scan to stockroom.</h2>
+        <p>Give IT an answer when someone asks where a laptop went.</p>
+        <ol class="handover-steps">
+          <li><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#scan"/></svg></span><div><h3>Find the device</h3><p>Scan its QR label to open its record.</p></div></li>
+          <li><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg></span><div><h3>Track the return date</h3><p>See overdue loans and copy a reminder for the employee.</p></div></li>
+          <li><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3>Close the handover</h3><p>Record the return and put the device back in stock.</p></div></li>
+        </ol>
+        <a class="queue-link" href="/workspace/#returns">View the return queue <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
