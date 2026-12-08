@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo workspace | Asset Checkout</title>
+  <link rel="stylesheet" href="../landing.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="shell header"><a class="wordmark" href="../../">← Asset Checkout</a><a href="../../workspace/">Technician sign in</a></header>
+  <main class="shell demo">
+    <h1>Demo workspace</h1>
+    <p>Explore sample devices and their handover history. This workspace is read-only.</p>
+    <section aria-labelledby="devices"><h2 id="devices">Equipment register</h2>
+      <details open><summary><span>Dell Latitude 5440 <small>DEMO-101 · Laptop</small></span><b>Checked out</b></summary>
+        <ol><li><time>7 Dec 2026</time> · Issued to Sam at the IT desk. Charger included.</li><li><time>11 Dec 2026</time> · Scheduled return to the stockroom.</li></ol>
+      </details>
+      <details><summary><span>Jabra Evolve 40 <small>DEMO-102 · USB headset</small></span><b>Returned · available</b></summary>
+        <ol><li><time>3 Dec 2026</time> · Checked out to Alex for training.</li><li><time>7 Dec 2026</time> · Returned to the IT desk. Headset and cable inspected, then placed back in stock.</li></ol>
+      </details>
+      <details><summary><span>Lenovo USB-C Dock <small>DEMO-103 · Docking station</small></span><b>Overdue</b></summary>
+        <ol><li><time>1 Dec 2026</time> · Issued to Morgan with a power adapter.</li><li><time>4 Dec 2026</time> · Return due. The sample record has no completed handover.</li></ol>
+      </details>
+    </section>
+    <section aria-labelledby="returns"><h2 id="returns">Return queue</h2><p>Sample snapshot for 8 December 2026</p>
+      <ul><li><strong>4 Dec · Overdue</strong> — Morgan’s USB-C dock is awaiting return.</li><li><strong>11 Dec · Upcoming</strong> — Sam’s laptop and charger are due at the stockroom.</li></ul>
+    </section>
+  </main>
+</body>
+</html>
