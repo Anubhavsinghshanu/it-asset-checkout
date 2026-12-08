@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check out workplace equipment, record returns, and review asset history.">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Inventory | IT Asset Checkout</title>
+  <link rel="stylesheet" href="/vendor/bootstrap.css">
+  <link rel="stylesheet" href="/vendor/shards-dashboards.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8v9l-9 5-9-5V8l9-5 9 5ZM3 8l9 5 9-5m-9 5v9M7.5 5.5l9 5"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M4 16V5h16v11M2 16h20l-1 3H3l-1-3Z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-loan" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M9 6V4h6v2M4 11h16m-10 3h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4m-6 0H5a1 1 0 0 1-1-1v-4M4 12h16"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+  <div class="workspace">
+    <header class="masthead"><div class="masthead-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span>
+        <span>Asset Checkout</span>
+      </a>
+      <nav aria-label="Workspace">
+        <a href="#inventory" id="nav-inventory" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg> Inventory</a>
+        <a href="#returns" id="nav-returns"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Returns</a>
+        <a href="#activity" id="nav-activity"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg> Audit history</a>
+        
+      </nav>
+      <div class="operator"><span class="initials" aria-hidden="true">DT</span><span>Demo technician</span></div>
+    </div></header>
+
+    <main>
+      <div class="page">
+        <section id="inventory" aria-labelledby="inventory-title">
+          <header class="page-head">
+            <div><h1 id="inventory-title">Asset inventory</h1><p>Track equipment assignments and returns across your IT workspace.</p></div>
+            <button type="button" class="btn btn-primary" id="scan-open"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg> Scan QR</button>
+          </header>
+
+          <div class="stats" aria-label="Inventory totals">
+            <div class="summary"><span class="summary-icon"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span><div><span>Total equipment</span><strong id="count-total">…</strong></div></div>
+            <div class="summary"><span class="summary-icon good"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><span>Available to assign</span><strong id="count-available">…</strong></div></div>
+            <div class="summary"><span class="summary-icon loan"><svg class="icon" aria-hidden="true"><use href="#i-loan"/></svg></span><div><span>Assigned</span><strong id="count-assigned">…</strong></div></div>
+          </div>
+
+          <section class="card inventory-card" aria-labelledby="assets-title">
+            <div class="toolbar">
+              <h2 id="assets-title">All equipment</h2>
+              <div class="filters">
+                <label class="search"><span class="sr-only">Search equipment</span><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="search" placeholder="Search inventory"></label>
+                <label><span class="sr-only">Asset status</span><select id="status-filter"><option value="">All statuses</option><option value="available">Available</option><option value="assigned">Assigned</option></select></label>
+              </div>
+            </div>
+            <p class="notice" id="inventory-notice" role="status" hidden></p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Equipment table">
+              <table class="table assets-table">
+                <thead><tr><th scope="col">Device</th><th scope="col">Status</th><th scope="col">Assigned to</th><th scope="col">Last activity</th><th scope="col"><span class="sr-only">Open asset</span></th></tr></thead>
+                <tbody id="asset-rows"><tr><td colspan="5">Loading inventory…</td></tr></tbody>
+              </table>
+            </div>
+            <div class="table-foot"><span id="asset-count" aria-live="polite"></span></div>
+          </section>
+        </section>
+
+        <section id="returns" aria-labelledby="returns-title" hidden>
+          <header class="page-head"><div><h1 id="returns-title">Return queue</h1><p>See who has equipment and follow up before a loan goes overdue.</p></div></header>
+          <div class="stats return-stats" aria-label="Open loans">
+            <div class="summary"><span class="summary-icon urgent"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><div><span>Overdue</span><strong id="returns-overdue">…</strong></div></div>
+            <div class="summary"><span class="summary-icon loan"><svg class="icon" aria-hidden="true"><use href="#i-loan"/></svg></span><div><span>Due within 7 days</span><strong id="returns-soon">…</strong></div></div>
+            <div class="summary"><span class="summary-icon"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span><div><span>Open loans</span><strong id="returns-total">…</strong></div></div>
+          </div>
+          <section class="card inventory-card" aria-labelledby="loans-title">
+            <div class="toolbar">
+              <h2 id="loans-title">Open loans</h2>
+              <label class="returns-filter"><span class="sr-only">Filter loans by due status</span>
+                <select id="return-filter"><option value="">All return statuses</option><option value="overdue">Overdue</option><option value="due-soon">Due within 7 days</option><option value="scheduled">Scheduled</option><option value="unscheduled">No due date</option></select>
+              </label>
+            </div>
+            <p class="notice" id="returns-notice" role="status" hidden></p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Open loans table">
+              <table class="table returns-table">
+                <thead><tr><th scope="col">Device</th><th scope="col">Loan status</th><th scope="col">Assigned to</th><th scope="col">Return by</th><th scope="col"><span class="sr-only">Open loan</span></th></tr></thead>
+                <tbody id="return-rows"><tr><td colspan="5">Loading open loans…</td></tr></tbody>
+              </table>
+            </div>
+            <div class="table-foot"><span id="return-count" aria-live="polite"></span></div>
+          </section>
+        </section>
+
+        <section id="activity" aria-labelledby="activity-title" hidden>
+          <header class="page-head"><div><h1 id="activity-title">Audit history</h1><p>Review the latest equipment assignments and returns.</p></div></header>
+          <section class="card inventory-card" aria-labelledby="events-title">
+            <div class="toolbar"><h2 id="events-title">Recent events</h2><button class="btn btn-outline-secondary" id="refresh-history" type="button">Refresh</button></div>
+            <p class="notice" id="activity-notice" role="status" hidden></p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Audit events table">
+              <table class="table audit-table">
+                <thead><tr><th scope="col">Action</th><th scope="col">Device</th><th scope="col">Employee</th><th scope="col">Recorded by</th><th scope="col">Time</th></tr></thead>
+                <tbody id="activity-rows"><tr><td colspan="5">Loading activity…</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+        <noscript><p class="notice">Enable JavaScript to look up, assign, and return assets.</p></noscript>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="scan-dialog" aria-labelledby="scan-title">
+    <header class="dialog-head"><h2 id="scan-title">Scan an asset</h2><form method="dialog"><button class="icon-button" aria-label="Close scanner"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form></header>
+    <div class="dialog-body">
+      <p>Scan the label to open the device record.</p>
+      <video id="camera" playsinline muted hidden aria-label="Live camera preview"></video>
+      <div class="scanner-actions">
+        <button type="button" class="btn btn-primary" id="start-camera"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg> Start camera</button>
+        <button type="button" class="btn btn-outline-secondary" id="choose-image">Upload QR image</button>
+        <input type="file" id="qr-image" accept="image/*" hidden>
+      </div>
+      <p class="notice" id="scan-notice" role="status" hidden></p>
+      <form id="lookup-form" class="lookup">
+        <label for="asset-tag">Asset tag</label>
+        <div class="lookup-fields"><input id="asset-tag" name="tag" placeholder="IT-1001" required maxlength="24" autocomplete="off"><button class="btn btn-outline-secondary">Look up</button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="asset-dialog" aria-labelledby="asset-title">
+    <header class="dialog-head"><h2 id="asset-title">Asset details</h2><form method="dialog"><button class="icon-button" aria-label="Close asset details"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form></header>
+    <div class="dialog-body">
+      <p class="notice" id="asset-notice" role="status" hidden></p>
+      <div id="asset-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>
