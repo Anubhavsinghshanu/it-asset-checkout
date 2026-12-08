@@ -3,29 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143c32">
   <title>Demo workspace | Asset Checkout</title>
-  <link rel="stylesheet" href="../landing.css">
   <link rel="stylesheet" href="demo.css">
+  <script defer src="demo.js"></script>
 </head>
 <body>
-  <header class="shell header"><a class="wordmark" href="../../">← Asset Checkout</a><a href="../../workspace/">Technician sign in</a></header>
-  <main class="shell demo">
-    <h1>Demo workspace</h1>
-    <p>Explore sample devices and their handover history. This workspace is read-only.</p>
-    <section aria-labelledby="devices"><h2 id="devices">Equipment register</h2>
-      <details open><summary><span>Dell Latitude 5440 <small>DEMO-101 · Laptop</small></span><b>Checked out</b></summary>
-        <ol><li><time>7 Dec 2026</time> · Issued to Sam at the IT desk. Charger included.</li><li><time>11 Dec 2026</time> · Scheduled return to the stockroom.</li></ol>
-      </details>
-      <details><summary><span>Jabra Evolve 40 <small>DEMO-102 · USB headset</small></span><b>Returned · available</b></summary>
-        <ol><li><time>3 Dec 2026</time> · Checked out to Alex for training.</li><li><time>7 Dec 2026</time> · Returned to the IT desk. Headset and cable inspected, then placed back in stock.</li></ol>
-      </details>
-      <details><summary><span>Lenovo USB-C Dock <small>DEMO-103 · Docking station</small></span><b>Overdue</b></summary>
-        <ol><li><time>1 Dec 2026</time> · Issued to Morgan with a power adapter.</li><li><time>4 Dec 2026</time> · Return due. The sample record has no completed handover.</li></ol>
-      </details>
+  <header><nav aria-label="Main navigation" class="wrap">
+    <a class="brand" href="../../"><span class="mark" aria-hidden="true">▤</span>Asset Checkout</a>
+    <a class="signin" href="../../workspace/">Technician sign in <span aria-hidden="true">↗</span></a>
+  </nav></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy"><span class="mode">Read-only demo</span>
+        <h1 id="title">Equipment workspace</h1>
+        <p>See who has each device, what’s due back, and what’s ready to issue.</p>
+      </div>
+      <img src="../stockroom.jpg" alt="Technician scanning a laptop at the equipment desk" fetchpriority="high">
     </section>
-    <section aria-labelledby="returns"><h2 id="returns">Return queue</h2><p>Sample snapshot for 8 December 2026</p>
-      <ul><li><strong>4 Dec · Overdue</strong> — Morgan’s USB-C dock is awaiting return.</li><li><strong>11 Dec · Upcoming</strong> — Sam’s laptop and charger are due at the stockroom.</li></ul>
-    </section>
+    <dl class="metrics" aria-label="Sample inventory summary">
+      <div><dt>Devices tracked</dt><dd>3</dd></div><div><dt>On loan</dt><dd>2</dd></div>
+      <div><dt>Available</dt><dd>1</dd></div><div class="late"><dt>Overdue</dt><dd>1</dd></div>
+    </dl>
+    <div class="columns">
+      <section class="panel register"><div class="section-head"><div><h2>Equipment register</h2><p>Select a device to view its handover history.</p></div>
+        <label hidden id="filter-label">Show <select id="filter"><option value="all">All devices</option><option value="loan">On loan</option><option value="available">Available</option><option value="overdue">Overdue</option></select></label></div>
+        <details open id="laptop" data-status="loan"><summary><span><small>DEMO-101 · Laptop</small><strong>Dell Latitude 5440</strong></span><span class="pill loan">On loan</span></summary>
+          <ol><li><time datetime="2026-12-07">7 Dec</time><span><b>Checked out to Sam</b>Laptop and charger collected at the IT desk.</span></li><li><time datetime="2026-12-11">11 Dec</time><span><b>Return scheduled</b>Bring both items to the stockroom.</span></li></ol>
+        </details>
+        <details id="headset" data-status="available"><summary><span><small>DEMO-102 · USB headset</small><strong>Jabra Evolve 40</strong></span><span class="pill available">Available</span></summary>
+          <ol><li><time datetime="2026-12-03">3 Dec</time><span><b>Checked out to Alex</b>Issued for a training session.</span></li><li><time datetime="2026-12-07">7 Dec</time><span><b>Returned to stock</b>Headset and cable inspected at the IT desk.</span></li></ol>
+        </details>
+        <details id="dock" data-status="loan overdue"><summary><span><small>DEMO-103 · Docking station</small><strong>Lenovo USB-C Dock</strong></span><span class="pill overdue">Overdue</span></summary>
+          <ol><li><time datetime="2026-12-01">1 Dec</time><span><b>Checked out to Morgan</b>Dock and power adapter issued together.</span></li><li><time datetime="2026-12-04">4 Dec</time><span><b>Return date passed</b>Stockroom staff are awaiting both items.</span></li></ol>
+        </details>
+      </section>
+      <aside class="panel queue" aria-labelledby="returns"><img src="../office.jpg" alt="Laptop and dock on an office desk"><div class="queue-body"><h2 id="returns">Return queue</h2><p>Sample inventory as of 8 Dec 2026</p>
+        <a href="#dock"><time datetime="2026-12-04">DEC<b>04</b></time><span><strong>Lenovo USB-C Dock</strong><small>Morgan · 4 days overdue</small></span><i aria-hidden="true">↗</i></a>
+        <a href="#laptop"><time datetime="2026-12-11">DEC<b>11</b></time><span><strong>Dell Latitude 5440</strong><small>Sam · Due in 3 days</small></span><i aria-hidden="true">↗</i></a>
+      </div></aside>
+    </div>
   </main>
 </body>
 </html>
