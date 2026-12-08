@@ -22,7 +22,7 @@ export function installTechnicianAuth(app, localPath) {
     const [salt, hex] = (process.env.TECH_PASSWORD_HASH || '').split(':');
     if (!salt || !/^[0-9a-f]{64}$/.test(hex || '')) return res.sendStatus(503);
     const key = await derive(password, salt, 32);
-    if (!timingSafeEqual(key, Buffer.from(hex, 'hex')) || username !== 'technician') return res.sendStatus(401);
+    if (!timingSafeEqual(key, Buffer.from(hex, 'hex')) || username !== 'anubhav') return res.sendStatus(401);
     sessions.delete(token(req));
     const id = randomBytes(32).toString('hex');
     sessions.set(id, Date.now() + lifetime);
