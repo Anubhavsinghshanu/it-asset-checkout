@@ -7,25 +7,25 @@
 }
 
 :root {
-  --ink: #191d2d;
-  --subtle: #3e455b;
-  --muted: #5b6378;
-  --canvas: #f5f6fa;
-  --paper: #fff;
-  --line: #e1e4ed;
-  --field: #858da1;
-  --soft: #f8f9fc;
-  --accent: #245245;
-  --accent-deep: #173b31;
-  --accent-soft: #e4f1ec;
-  --focus: #247d62;
-  --good-bg: #e7f5ee;
-  --good-ink: #176445;
-  --loan-bg: #eaeffc;
-  --loan-ink: #314e90;
-  --error-bg: #fceeed;
-  --error: #9e322c;
-  --overlay: rgb(23 27 46 / .46);
+  --ink: #e9f2f2;
+  --subtle: #cedddf;
+  --muted: #a7bdc1;
+  --canvas: #101c21;
+  --paper: #1a292f;
+  --line: #34474d;
+  --field: #647e83;
+  --soft: #203239;
+  --accent: #96e5c8;
+  --accent-deep: #b9f4db;
+  --accent-soft: #28473e;
+  --focus: #91e6c5;
+  --good-bg: #23443a;
+  --good-ink: #a6ebc6;
+  --loan-bg: #243c51;
+  --loan-ink: #b3dcff;
+  --error-bg: #513929;
+  --error: #ffca9f;
+  --overlay: rgb(4 12 15 / .74);
   --shadow: 0 1px 2px rgb(23 27 46 / .05), 0 4px 16px rgb(23 27 46 / .035);
   --panel-shadow: -8px 0 52px rgb(23 27 46 / .19);
   --font: 'DM Sans', system-ui, sans-serif;
@@ -200,4 +200,59 @@ dialog::backdrop { background: var(--overlay); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
+}
+
+:root { color-scheme: dark; }
+body { background-image: linear-gradient(#29404735 1px, transparent 1px), linear-gradient(90deg,#29404735 1px,transparent 1px); background-size:32px 32px; }
+.brand small { display:block; margin-top:2px; color:var(--muted); font:550 12px/1.3 var(--font); letter-spacing:.02em; }
+.account { display:flex; align-items:center; gap:12px; margin-left:auto; }
+.account form { margin:0; }
+.account button { background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:7px; padding:7px 11px; font:600 13px var(--font); }
+.account button:hover { color:var(--ink); background:var(--soft); }
+.stats { gap:12px; background:none; border:0; box-shadow:none; }
+.stats .summary { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); }
+.table tbody td { color:var(--ink); }
+.asset-tag, .table-date, .summary strong { font-variant-numeric:tabular-nums; }
+.asset-tag { font-family:ui-monospace,monospace; }
+.page-head { border-bottom:1px solid var(--line); padding-bottom:20px; }
+#asset-dialog { border-left:1px solid var(--line); }
+@media(min-width:1000px) {
+  .workspace { display:grid; grid-template-columns:216px minmax(0,1fr); }
+  .workspace main { min-width:0; }
+  .masthead { background:#132127; border:0; border-right:1px solid var(--line); }
+  .masthead-inner { position:sticky; top:0; flex-direction:column; height:100dvh; padding:28px 14px 18px; gap:36px; }
+  .brand { padding-inline:6px; }
+  .masthead nav { flex-direction:column; gap:6px; }
+  .masthead nav a { justify-content:flex-start; padding:13px 14px; border:1px solid transparent; border-radius:8px; gap:12px; }
+  .masthead nav a[aria-current] { background:var(--accent-soft); color:var(--accent); border-color:#41665a; }
+  .account { margin:auto 0 0; padding-top:16px; border-top:1px solid var(--line); justify-content:space-between; }
+  .operator { margin-left:0; }
+}
+@media(max-width:999px) and (min-width:621px) {
+  .masthead-inner { flex-wrap:wrap; gap:6px 20px; padding-block:8px; align-items:center; }
+  .masthead nav a { min-height:44px; }
+}
+@media(max-width:620px) {
+  .masthead nav { justify-content:space-between; gap:4px; }
+  .operator { display:none; }
+  .stats { gap:6px; }
+  .audit-table { min-width:0; }
+  .audit-table thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .audit-table tbody,.audit-table tr { display:block; }
+  .audit-table tr { padding:10px 14px; border-top:1px solid var(--line); }
+  .audit-table.table td { display:flex; justify-content:space-between; gap:12px; text-align:right; align-items:center; height:auto; padding:4px 0; border:0; }
+  .audit-table td:not([colspan])::before { color:var(--muted); font-size:12px; }
+  .audit-table td:nth-child(1)::before { content:'Action'; }
+  .audit-table td:nth-child(2)::before { content:'Device'; }
+  .audit-table td:nth-child(3)::before { content:'Employee'; }
+  .audit-table td:nth-child(4)::before { content:'Recorded by'; }
+  .audit-table td:nth-child(5)::before { content:'Time'; }
+  .audit-table td[colspan]::before { content:none; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .page > section:not([hidden]), dialog[open] { animation:console-enter .25s ease-out; }
+  #asset-dialog[open] { animation:drawer-enter .22s ease-out; }
+  .masthead nav a,.btn { transition:background-color .16s,color .16s; }
+  @keyframes console-enter { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  @keyframes drawer-enter { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:none; } }
 }
