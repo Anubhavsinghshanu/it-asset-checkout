@@ -1,0 +1,32 @@
+name: it-asset-checkout
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: checkout
+      POSTGRES_USER: checkout
+      POSTGRES_PASSWORD: checkout-local
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U checkout -d checkout"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - checkout-db:/var/lib/postgresql/data
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://checkout:checkout-local@db:5432/checkout
+      HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:${ASSET_PORT:-3090}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  checkout-db:
