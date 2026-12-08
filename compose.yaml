@@ -17,6 +17,8 @@ services:
     build: .
     environment:
       DATABASE_URL: postgres://checkout:checkout-local@db:5432/checkout
+      TECH_PASSWORD_HASH: "${TECH_PASSWORD_HASH:-}"
+      ASSET_BASE_PATH: "${ASSET_BASE_PATH:-}"
       HOST: 0.0.0.0
     ports:
       - "127.0.0.1:${ASSET_PORT:-3090}:3000"

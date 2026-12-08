@@ -1,4 +1,5 @@
 import express from 'express';
+import { installTechnicianAuth } from './technician-auth.js';
 import pg from 'pg';
 import QRCode from 'qrcode';
 import { readFile } from 'node:fs/promises';
@@ -31,6 +32,7 @@ app.use('/api', (req, _res, next) => {
   next();
 });
 app.use(express.json({ limit: '8kb' }));
+installTechnicianAuth(app, localPath);
 app.use('/vendor/bootstrap.css', (_req, res) => res.sendFile(localPath('./node_modules/bootstrap/dist/css/bootstrap.min.css')));
 for (const file of ['qr-scanner.min.js', 'qr-scanner-worker.min.js']) {
   app.get('/vendor/' + file, (_req, res) => res.sendFile(localPath('./node_modules/qr-scanner/' + file)));
